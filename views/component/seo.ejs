@@ -1,0 +1,69 @@
+<%#
+  Shared <head> SEO tags. Usage:
+    include('component/seo', { title, description, path, index, schema })
+  - path:   canonical path for public pages, e.g. '/', '/chat'
+  - index:  true for public pages; false (default) for private share pages
+  - schema: true on the home page to add structured data
+%>
+<%
+  const SITE = 'https://sathishare.aashishrijal.com.np';
+  const NAME = 'SathiShare';
+  const seoIndex = typeof index !== 'undefined' && index === true;
+  const seoPath = typeof path !== 'undefined' ? path : null;
+  const seoTitle = typeof title !== 'undefined' ? title : 'SathiShare (Sathi Share) – Share Files, Code & Chat Instantly';
+  const seoDesc = typeof description !== 'undefined' ? description
+    : 'SathiShare (Sathi Share) is a free way to share files, code snippets and chat with friends instantly. No login or sign-up needed.';
+  const url = seoPath ? SITE + seoPath : SITE + '/';
+  const image = SITE + '/img/logo.PNG';
+%>
+    <title><%= seoTitle %></title>
+    <meta name="description" content="<%= seoDesc %>" />
+    <meta name="application-name" content="<%= NAME %>" />
+    <meta name="theme-color" content="#0f1117" />
+    <link rel="icon" type="image/png" href="/img/logo.PNG" />
+    <link rel="apple-touch-icon" href="/img/logo.PNG" />
+<% if (seoIndex) { %>
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="<%= url %>" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="<%= NAME %>" />
+    <meta property="og:title" content="<%= seoTitle %>" />
+    <meta property="og:description" content="<%= seoDesc %>" />
+    <meta property="og:url" content="<%= url %>" />
+    <meta property="og:image" content="<%= image %>" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="<%= seoTitle %>" />
+    <meta name="twitter:description" content="<%= seoDesc %>" />
+    <meta name="twitter:image" content="<%= image %>" />
+<% } else { %>
+    <%# Private share pages: keep people's shared files and snippets out of search results %>
+    <meta name="robots" content="noindex, nofollow" />
+<% } %>
+<% if (typeof schema !== 'undefined' && schema) { %>
+    <script type="application/ld+json">
+    <%- JSON.stringify([
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": NAME,
+        "alternateName": ["Sathi Share", "Sathishare", "Sathi-Share"],
+        "url": SITE + "/"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": NAME,
+        "alternateName": "Sathi Share",
+        "url": SITE + "/",
+        "image": image,
+        "description": seoDesc,
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "creator": { "@type": "Person", "name": "Aashis Rijal", "url": "https://github.com/aashisrjl" }
+      }
+    ], null, 2).replace(/</g, '\\u003c') %>
+    </script>
+<% } %>

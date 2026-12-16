@@ -2,22 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/img/logo.PNG" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SathiShare – Shared Files: <%= userId %></title>
-    <meta
-      name="description"
-      content="SathiShare: Access and manage your shared files using ID <%= userId %>. Fast and secure file sharing for free."
-    />
-    <meta
-      name="keywords"
-      content="SathiShare, Sathi Share, shared files, file management, instant sharing, secure files, <%= userId %>"
-    />
-    <meta property="og:title" content="SathiShare – Shared Files" />
-    <meta
-      property="og:description"
-      content="SathiShare: Fast and secure file sharing."
-    />
+<%- include('component/seo', { title: 'Shared Files ' + userId + ' – SathiShare' }) %>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />

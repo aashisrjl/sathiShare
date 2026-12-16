@@ -2,26 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/img/logo.PNG" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SathiShare – Fast, Secure & Instant File and Code Sharing</title>
-    <meta
-      name="description"
-      content="SathiShare is the fastest way to share files, code snippets, and chat with friends instantly. A simple, secure, and private sharing platform built for speed."
-    />
-    <link rel="canonical" href="https://sathishare.aashishrijal.com.np/" />
-    <meta name="robots" content="index, follow" />
-    <meta
-      name="keywords"
-      content="SathiShare, Sathi Share, file sharing, code sharing, instant chat, private sharing, Node.js app, Nepal sharing platform, fast file transfer"
-    />
-    <meta property="og:title" content="SathiShare – Chat & Share Instantly" />
-    <meta
-      property="og:description"
-      content="SathiShare: Fast, free, and secure file & text sharing app."
-    />
-    <meta property="og:url" content="https://sathishare.aashishrijal.com.np" />
-    <meta property="og:type" content="website" />
+<%- include('component/seo', { index: true, path: '/', schema: true, title: 'SathiShare (Sathi Share) – Share Files, Code & Chat Instantly', description: 'SathiShare (Sathi Share) is a free, fast way to share files, photos, videos and code snippets, or chat with friends instantly. No login or sign-up needed.' }) %>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -88,13 +70,6 @@
         display: flex; align-items: center; gap: 10px;
         font-weight: 800; font-size: 20px; letter-spacing: -0.02em;
         text-decoration: none;
-      }
-      .brand-mark {
-        width: 36px; height: 36px; border-radius: 10px;
-        background: linear-gradient(135deg, var(--accent), var(--code));
-        display: flex; align-items: center; justify-content: center;
-        color: #fff; font-size: 16px;
-        box-shadow: 0 6px 20px var(--accent-glow);
       }
       .brand span { color: var(--accent); }
 
@@ -326,7 +301,6 @@
 
     <header class="topbar reveal">
       <a href="/" class="brand" aria-label="SathiShare home">
-        <span class="brand-mark"><i class="fas fa-paper-plane"></i></span>
         <span style="color:#fff">Sathi<span>Share</span></span>
       </a>
 
@@ -354,8 +328,8 @@
         </div>
         <h1 class="reveal" style="animation-delay: 0.1s">Share anything with<br />your friends, instantly.</h1>
         <p class="reveal" style="animation-delay: 0.15s">
-          Send code, files, photos and videos, or jump into a live chat.
-          You get a short code; your friend enters it here to open what you shared.
+          <strong style="color:#e2e8f0">SathiShare</strong> (Sathi Share) lets you send code, files, photos and videos,
+          or jump into a live chat. You get a short code; your friend enters it here to open what you shared.
         </p>
       </section>
 
@@ -406,7 +380,7 @@
       </div>
     </main>
 
-    <footer>© <%= new Date().getFullYear() %> SathiShare. All rights reserved.</footer>
+    <footer>© <%= new Date().getFullYear() %> SathiShare (Sathi Share) · Free file, code &amp; chat sharing</footer>
 
     <!-- Hidden form for file upload -->
     <form id="fileForm" action="/file" method="post" enctype="multipart/form-data" class="hidden">

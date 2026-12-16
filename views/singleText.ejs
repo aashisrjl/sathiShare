@@ -2,22 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/img/logo.PNG" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SathiShare – <%= text.title %> (Snippet)</title>
-    <meta
-      name="description"
-      content="SathiShare: View shared code snippet '<%= text.title %>'. Instant, secure, and easy code sharing."
-    />
-    <meta
-      name="keywords"
-      content="SathiShare, Sathi Share, code snippet, <%= text.title %>, share code"
-    />
-    <meta property="og:title" content="SathiShare – <%= text.title %>" />
-    <meta
-      property="og:description"
-      content="SathiShare: View this shared code snippet instantly."
-    />
+<%- include('component/seo', { title: text.title + ' – SathiShare Snippet' }) %>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
