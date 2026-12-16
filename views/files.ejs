@@ -337,7 +337,7 @@
 
       <section class="hero">
         <h1>Your Shared Files</h1>
-        <p>Manage and share your files effortlessly.</p>
+        <p>Share code <strong style="color:var(--accent)"><%= userId %></strong> with friends so they can open these files. Files are removed after 24 hours.</p>
       </section>
 
       <div class="file-grid">
@@ -357,18 +357,18 @@
               <i class="fas <%= iconClass %>"></i>
             </div>
             <div class="file-info">
-              <div class="file-name" onclick="openPreview('<%= file.file %>', '<%= file.file %>')" style="cursor: pointer;"><%= file.file.split('/').pop() %></div>
-              <div class="file-meta">Click name to preview</div>
+              <div class="file-name" data-url="<%= file.file %>" onclick="openPreview(this.dataset.url)" style="cursor: pointer;" title="<%= fileName %>"><%= fileName %></div>
+              <div class="file-meta"><%= ext ? ext.toUpperCase() + ' · ' : '' %>Click name to preview</div>
             </div>
             <div class="file-actions">
-              <a href="<%= file.file %>" download="<%= file.file.split('/').pop() %>" class="action-btn btn-download">
+              <a href="<%= file.file %>" download="<%= fileName %>" target="_blank" rel="noopener" class="action-btn btn-download">
                 <i class="fas fa-download"></i>
                 <span>Get</span>
               </a>
-              <a href="/file/email/<%= encodeURIComponent(file.file) %>" class="action-btn btn-email">
+              <a href="/file/email/<%= encodeURIComponent(file.file) %>" class="action-btn btn-email" title="Send by email">
                 <i class="fas fa-envelope"></i>
               </a>
-              <a href="/file/delete/<%= file._id %>" class="action-btn btn-delete">
+              <a href="/file/delete/<%= file._id %>" class="action-btn btn-delete" title="Delete" onclick="return confirm('Delete this file? This cannot be undone.')">
                 <i class="fas fa-trash-alt"></i>
               </a>
             </div>
@@ -416,8 +416,8 @@
         document.getElementById("fileForm").submit();
       }
 
-      function openPreview(url, fullName) {
-        const fileName = fullName.split('/').pop();
+      function openPreview(url) {
+        const fileName = url.split('/').pop().split('?')[0];
         const ext = fileName.includes('.') ? fileName.split('.').pop().toLowerCase() : '';
         const imageExtensions = ["png", "jpg", "jpeg", "gif", "svg", "webp"];
         if (imageExtensions.includes(ext)) {
@@ -427,8 +427,8 @@
           modal.style.display = "flex";
           document.body.style.overflow = "hidden";
         } else {
-          // Fallback to download for non-previable types
-          window.location.href = url;
+          // Open non-image files (PDF, video, docs) in a new tab
+          window.open(url, '_blank', 'noopener');
         }
       }
 
@@ -439,8 +439,9 @@
 
       // Show spinner for all link clicks
       document.querySelectorAll("a").forEach(a => {
-        if (!a.hasAttribute('download') && a.getAttribute('href') !== '#') {
-          a.addEventListener("click", () => {
+        if (!a.hasAttribute('download') && a.target !== '_blank' && a.getAttribute('href') !== '#') {
+          a.addEventListener("click", (e) => {
+            if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
             document.getElementById("loadingSpinner").style.display = "flex";
           });
         }

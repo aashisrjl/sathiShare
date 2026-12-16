@@ -1,4 +1,4 @@
-const ConnectionString = "mongodb+srv://aashisrijal252:aashismongo123@sathishare.cmqyb.mongodb.net/?retryWrites=true&w=majority&appName=sathiShare";
+const ConnectionString = process.env.MONGODB_URI || "mongodb+srv://aashisrijal252:aashismongo123@sathishare.cmqyb.mongodb.net/?retryWrites=true&w=majority&appName=sathiShare";
 const mongoose = require('mongoose');
 
 async function connectToDatabase(){

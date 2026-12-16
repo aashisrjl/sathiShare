@@ -1,10 +1,162 @@
-<% if (error) { %>
-    <div class="msg fixed top-4 right-4 bg-red-600/80 text-white p-4 rounded-lg shadow-md fade-in-up delay-100 max-w-md text-center z-50">
-        <p><%- error %></p>
-    </div>
-<% }else{ %>
+<%#
+  Toast notifications. Self-contained (own CSS + JS) so it works on every page,
+  whether or not the page loads Tailwind.
+  - Server flash messages: pass `error` / `success` to res.render().
+  - Client side: call window.notify('Copied!', 'success' | 'error' | 'info').
+%>
+<%
+  const __error = (typeof error !== 'undefined' && error) ? String(error) : '';
+  const __success = (typeof success !== 'undefined' && success) ? String(success) : '';
+%>
+<style>
+  .ss-toast-stack {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(420px, calc(100vw - 32px));
+    pointer-events: none;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  .ss-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+    border-radius: 14px;
+    background: rgba(22, 27, 39, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid var(--ss-toast-color, #3b82f6);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.45;
+    position: relative;
+    overflow: hidden;
+    animation: ssToastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ss-toast.ss-hide { animation: ssToastOut 0.25s ease forwards; }
+  .ss-toast--success { --ss-toast-color: #10b981; }
+  .ss-toast--error   { --ss-toast-color: #ef4444; }
+  .ss-toast--info    { --ss-toast-color: #3b82f6; }
+  .ss-toast__icon {
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ss-toast-color, #3b82f6);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .ss-toast__body { flex: 1; min-width: 0; word-wrap: break-word; }
+  .ss-toast__title { font-weight: 600; color: #fff; margin-bottom: 1px; }
+  .ss-toast__close {
+    flex: 0 0 auto;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+    transition: color 0.2s;
+  }
+  .ss-toast__close:hover { color: #fff; }
+  .ss-toast__bar {
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--ss-toast-color, #3b82f6);
+    opacity: 0.6;
+    transform-origin: left;
+    animation: ssToastBar linear forwards;
+  }
+  .ss-toast:hover .ss-toast__bar { animation-play-state: paused; }
+  @keyframes ssToastIn  { from { opacity: 0; transform: translateY(-14px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes ssToastOut { to { opacity: 0; transform: translateY(-10px) scale(0.97); } }
+  @keyframes ssToastBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+</style>
 
-    <div class="msg fixed top-4 right-4 bg-green-600/80 text-white p-4 rounded-lg shadow-md fade-in-up delay-200 max-w-md text-center z-50">
-        <p><%- success %></p>
-    </div>
-<% } %>
+<div class="ss-toast-stack" id="ssToastStack" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    var stack = document.getElementById('ssToastStack');
+    var TITLES = { success: 'Success', error: 'Error', info: 'Notice' };
+    var ICONS = { success: '✓', error: '!', info: 'i' };
+
+    function notify(message, type, duration) {
+      if (!message) return;
+      type = TITLES[type] ? type : 'info';
+      duration = duration || (type === 'error' ? 6000 : 4000);
+
+      var toast = document.createElement('div');
+      toast.className = 'ss-toast ss-toast--' + type;
+      toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+
+      var icon = document.createElement('span');
+      icon.className = 'ss-toast__icon';
+      icon.textContent = ICONS[type];
+
+      var body = document.createElement('div');
+      body.className = 'ss-toast__body';
+      var title = document.createElement('div');
+      title.className = 'ss-toast__title';
+      title.textContent = TITLES[type];
+      var text = document.createElement('div');
+      text.textContent = message; // textContent: never render user text as HTML
+      body.appendChild(title);
+      body.appendChild(text);
+
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'ss-toast__close';
+      close.setAttribute('aria-label', 'Dismiss');
+      close.innerHTML = '&times;';
+
+      var bar = document.createElement('div');
+      bar.className = 'ss-toast__bar';
+      bar.style.animationDuration = duration + 'ms';
+
+      toast.appendChild(icon);
+      toast.appendChild(body);
+      toast.appendChild(close);
+      toast.appendChild(bar);
+      stack.appendChild(toast);
+
+      function dismiss() {
+        if (toast.classList.contains('ss-hide')) return;
+        toast.classList.add('ss-hide');
+        setTimeout(function () { toast.remove(); }, 250);
+      }
+      close.addEventListener('click', dismiss);
+      // The progress bar pauses on hover; dismiss when it finishes.
+      bar.addEventListener('animationend', dismiss);
+      return dismiss;
+    }
+
+    window.notify = notify;
+
+    // Hide any page loading spinner when the user comes back with the Back button.
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      var s = document.getElementById('loadingSpinner');
+      if (s) { s.style.display = 'none'; s.classList.add('hidden'); }
+    });
+
+    notify(<%- JSON.stringify(__error).replace(/</g, '\\u003c') %>, 'error');
+    notify(<%- JSON.stringify(__success).replace(/</g, '\\u003c') %>, 'success');
+  })();
+</script>

@@ -183,11 +183,6 @@
       <div class="spinner"></div>
     </div>
 
-    <div id="toast" class="toast">
-      <i class="fas fa-check-circle"></i>
-      <span>Snippet copied to clipboard!</span>
-    </div>
-
     <div id="page-wrapper">
       <header class="editor-header">
         <div class="header-left">
@@ -228,7 +223,6 @@
     <script>
       const copyBtn = document.getElementById('copyBtn');
       const viewer = document.getElementById('viewer');
-      const toast = document.getElementById('toast');
 
       copyBtn.addEventListener('click', () => {
         const text = viewer.value;
@@ -245,8 +239,7 @@
       });
 
       function handleCopySuccess() {
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 3000);
+        window.notify('Snippet copied to clipboard!', 'success', 2500);
         
         const originalContent = copyBtn.innerHTML;
         copyBtn.innerHTML = '<i class="fas fa-check"></i><span>Copied!</span>';
@@ -265,8 +258,10 @@
         try {
           const successful = document.execCommand('copy');
           if (successful) handleCopySuccess();
+          else window.notify('Could not copy. Please copy manually.', 'error');
         } catch (err) {
           console.error('Fallback copy failed:', err);
+          window.notify('Could not copy. Please copy manually.', 'error');
         }
         window.getSelection().removeAllRanges();
       }

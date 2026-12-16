@@ -237,12 +237,6 @@
     <script src="/script/loader.js"></script>
     <%- include('component/messageBox') %>
     <script>
-      const msgBox = document.querySelector(".msg");
-      if (msgBox) {
-        setTimeout(() => {
-          msgBox.remove();
-        }, 3000);
-      }
 
       function submitForm() {
         document.getElementById("loadingSpinner").classList.remove("hidden");

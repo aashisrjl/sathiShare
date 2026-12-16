@@ -535,6 +535,7 @@
 
     </div><!-- /chat-wrapper -->
 
+    <%- include('component/messageBox') %>
     <script src="/socket.io/socket.io.js"></script>
     <script>
       const socket = io();
@@ -589,7 +590,7 @@
         navigator.clipboard.writeText(code).then(() => {
           btn.textContent = 'Copied!';
           setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
-        });
+        }).catch(() => window.notify('Could not copy. Please copy manually.', 'error'));
       }
 
       // ── DOM refs ──
@@ -627,7 +628,17 @@
       });
 
       // ── Socket ──
-      socket.on('connect', () => { clientSocketId = socket.id; });
+      let wasDisconnected = false;
+      socket.on('connect', () => {
+        clientSocketId = socket.id;
+        if (wasDisconnected) window.notify('Reconnected to chat.', 'success', 2500);
+        wasDisconnected = false;
+      });
+      socket.on('disconnect', () => {
+        wasDisconnected = true;
+        window.notify('Connection lost. Trying to reconnect…', 'error');
+      });
+      socket.on('chatError', msg => window.notify(msg, 'error'));
 
       // ── Textarea auto-resize ──
       messageInput.addEventListener('input', () => {
@@ -645,6 +656,10 @@
       function sendMessage() {
         const text = messageInput.value.replace(/^\s+|\s+$/g, '');
         if (!text) return;
+        if (!socket.connected) {
+          window.notify('You are offline. Your message was not sent.', 'error');
+          return;
+        }
         socket.emit('message', { message: text, socketId: clientSocketId, userName });
         messageInput.value = '';
         messageInput.style.height = 'auto';
@@ -670,7 +685,7 @@
         name.textContent = msg.userName || 'Unknown';
         const time = document.createElement('span');
         time.className = 'msg-time';
-        time.textContent = fmtTime(new Date());
+        time.textContent = fmtTime(msg.createdAt ? new Date(msg.createdAt) : new Date());
         meta.append(name, time);
 
         const bubble = document.createElement('div');

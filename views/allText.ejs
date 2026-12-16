@@ -314,25 +314,20 @@
       <div class="spinner"></div>
     </div>
 
-    <div id="toast" class="toast">
-      <i class="fas fa-check-circle"></i>
-      <span>Copied to clipboard!</span>
-    </div>
-
     <div class="container">
       <header class="header">
         <a href="/" class="back-btn">
           <i class="fas fa-arrow-left"></i>
         </a>
         <div class="user-id-badge">
-          code: <%- texts[0].userId %>
+          code: <%= texts[0].userId %>
         </div>
         <div></div>
       </header>
 
       <section class="hero">
         <h1>Shared Snippets</h1>
-        <p>Your instant code cloud. Private and secure.</p>
+        <p>Share code <strong style="color:var(--accent)"><%= texts[0].userId %></strong> with friends so they can open these snippets. Snippets are removed after 7 days.</p>
       </section>
 
       <div class="code-grid">
@@ -355,7 +350,7 @@
                 <i class="fas fa-copy"></i>
                 <span>Copy</span>
               </button>
-              <a href="/text/delete/<%= text._id %>" class="action-btn btn-delete">
+              <a href="/text/delete/<%= text._id %>" class="action-btn btn-delete" title="Delete" onclick="return confirm('Delete this snippet? This cannot be undone.')">
                 <i class="fas fa-trash-alt"></i>
               </a>
             </div>
@@ -421,20 +416,20 @@
           showToast();
         } catch (err) {
           console.error('Fallback copy failed:', err);
+          window.notify('Could not copy. Please copy manually.', 'error');
         }
         document.body.removeChild(textArea);
       }
 
       function showToast() {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 3000);
+        window.notify('Copied to clipboard!', 'success', 2500);
       }
 
       // Show spinner for all link clicks
       document.querySelectorAll("a").forEach(a => {
         if (a.getAttribute('href') !== '#') {
-          a.addEventListener("click", () => {
+          a.addEventListener("click", (e) => {
+            if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
             document.getElementById("loadingSpinner").style.display = "flex";
           });
         }

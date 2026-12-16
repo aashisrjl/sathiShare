@@ -1,116 +1,86 @@
+const mongoose = require("mongoose");
 const Text = require("../model/textModel");
 
 function generateUserId() {
-    const digits = Math.floor(1000 + Math.random() * 9000); // Generates a random 4-digit number
-    return digits.toString(); // Prefix 'A' to the 4-digit number
+    return Math.floor(1000 + Math.random() * 9000).toString(); // random 4-digit code
 }
 
-exports.renderTextPage = (req,res)=>{
+function getClientIp(req) {
+    return req.headers['x-forwarded-for']?.split(',')[0].trim() || req.ip;
+}
+
+function readFlash(req) {
     const [error] = req.flash('error');
     const [success] = req.flash('success');
-    // Check if response has already been sent
-  if (res.headersSent) {
-    return;
-  }
-    res.render('text.ejs',{error,success});
+    return { error, success };
 }
-exports.getMyTexts = async(req,res)=>{
-    const ipAddress = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.ip;
-    let existingFile = await Text.findOne({ ipAddress });
-    if(!existingFile){
-        req.flash('error','No texts found for your IP');
+
+exports.renderTextPage = (req, res) => {
+    res.render('text.ejs', readFlash(req));
+};
+
+exports.getMyTexts = async (req, res) => {
+    const existing = await Text.findOne({ ipAddress: getClientIp(req) });
+    if (!existing) {
+        req.flash('error', "You haven't shared any text from this device yet.");
         return res.redirect('/');
     }
-    const userId = existingFile.userId;
-    res.redirect(`text/${userId}`);
-}
+    res.redirect(`/text/${existing.userId}`);
+};
 
-exports.createText = async(req,res)=>{
-    const {title,text} = req.body;
-    const ipAddress = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.ip;
-    if(!title || !text){
-        req.flash('error','please Enter all fields')
-        res.redirect('/text/')
+exports.createText = async (req, res) => {
+    const title = (req.body.title || '').trim();
+    const text = req.body.text || '';
+    if (!title || !text.trim()) {
+        req.flash('error', 'Please enter both a title and some text.');
+        return res.redirect('/text/post/');
     }
 
-    let existingFile = await Text.findOne({ ipAddress });
-        let userId;
+    const ipAddress = getClientIp(req);
+    const existing = await Text.findOne({ ipAddress });
+    const userId = existing ? existing.userId : generateUserId();
 
-        if (!existingFile) {
-            userId = generateUserId();
-        } else {
-            // Use the existing userId
-            userId = existingFile.userId;
-        }
-        const code = await Text.create({
-            userId,
-            title,
-            text,
-            ipAddress
-        })
-        if (code) {
-            // scheduleDeletion(code._id);
-           req.flash('success','Shared Successfully');
-            res.redirect(`/text/${userId}`)
-          } else {
-            res.status(500).json({
-              status: 500,
-              message: "Something went wrong",
-            });
-          }
+    await Text.create({ userId, title, text, ipAddress });
+    req.flash('success', `Shared! Your code is ${userId}.`);
+    res.redirect(`/text/${userId}`);
+};
 
-}
-exports.getAllText = async(req,res)=>{
-    const [error] = req.flash('error');
-    const [success] = req.flash('success');
-    const {userId} = req.params;
-    const text = await Text.find({userId})
-    if(text.length === 0){
-        req.flash('error','Sorry code not found')
-        return res.redirect(`/`);
+exports.getAllText = async (req, res) => {
+    const flash = readFlash(req);
+    const { userId } = req.params;
+    const texts = await Text.find({ userId }).sort({ timestamp: -1 });
+    if (texts.length === 0) {
+        req.flash('error', `No text found for code "${userId}".`);
+        return res.redirect('/');
     }
-  
-    res.render("allText",{texts:text,error,success});
-}
-exports.getSingleText = async(req,res)=>{
-    const [error] = req.flash('error');
-    const [success] = req.flash('success');
-    const id = req.params.id;
-    const text = await Text.findById(id);
-    req.flash('success',"single code fetched");
-    res.render('singleText',{text,error,success});
-}
+    res.render("allText", { texts, ...flash });
+};
 
-exports.deleteText = async(req,res)=>{
-    const ipAddress = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.ip;
-    const {id} = req.params;
-    const text =await Text.findById(id);
-    if(!text){
-        req.flash('error',"no text found")
-        res.redirect(`/`)
-       }
-       if(ipAddress == text.ipAddress){
-        await Text.findByIdAndDelete(id);
-        req.flash("success","deleted successfully")
-        res.redirect(`/text/${text.userId}`)
-        }else{
-        req.flash('error',"you are not authorized");
-        res.redirect(`/text/${text.userId}`)
-        }
-}
+exports.getSingleText = async (req, res) => {
+    const flash = readFlash(req);
+    const { id } = req.params;
+    const text = mongoose.isValidObjectId(id) ? await Text.findById(id) : null;
+    if (!text) {
+        req.flash('error', 'That snippet does not exist or has expired.');
+        return res.redirect('/');
+    }
+    res.render('singleText', { text, ...flash });
+};
 
-// //search by userId
-// exports.handleSearch = async(req,res)=>{
-//     const {id} = req.params
-//     if(!id){
-//         req.flash('error',"please Enter the field")
-//         res.redirect(`/`)
-//     }
-//     const text = await Text.find({userId:id})
-//     if(!text){
-//         req.flash('error',"code not found")
-//         res.redirect(`/`)
-//     }
-//     req.flash("success","Item Searched");
-//     res.redirect(`/text/${id}`);
-// }
+exports.deleteText = async (req, res) => {
+    const { id } = req.params;
+    const text = mongoose.isValidObjectId(id) ? await Text.findById(id) : null;
+    if (!text) {
+        req.flash('error', 'That snippet was already deleted or has expired.');
+        return res.redirect('/');
+    }
+    if (getClientIp(req) !== text.ipAddress) {
+        req.flash('error', 'Only the device that shared this snippet can delete it.');
+        return res.redirect(`/text/${text.userId}`);
+    }
+
+    await Text.findByIdAndDelete(id);
+    req.flash('success', 'Snippet deleted.');
+    const remaining = await Text.countDocuments({ userId: text.userId });
+    res.redirect(remaining ? `/text/${text.userId}` : '/');
+};

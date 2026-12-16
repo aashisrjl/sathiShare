@@ -152,12 +152,6 @@
     <script src="/script/loader.js"></script>
     <%- include('component/messageBox') %>
     <script>
-      const msgBox = document.querySelector(".msg");
-      if (msgBox) {
-        setTimeout(() => {
-          msgBox.remove();
-        }, 3000);
-      }
 
       document.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {

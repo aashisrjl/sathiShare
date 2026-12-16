@@ -4,142 +4,123 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/img/logo.PNG" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SathiShare – Email</title>
-    <meta
-      name="description"
-      content="SathiShare lets you Email files easily — a simple and fast sharing platform built with Node.js."
-    />
-    <meta
-      name="keywords"
-      content="file sharing, chat app, text sharing, SathiShare, Node.js, Nepal"
-    />
-    <meta property="og:title" content="SathiShare – Chat & Share Instantly" />
-    <meta
-      property="og:description"
-      content="Fast and free file & text sharing app from Nepal."
-    />
-    <meta property="og:url" content="https://sathishare.aashishrijal.com.np" />
-    <meta property="og:type" content="website" />
-
-    <link rel="stylesheet" href="/css/style.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
+    <title>SathiShare – Send File by Email</title>
+    <meta name="description" content="SathiShare lets you email files easily — a simple and fast sharing platform." />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg-base: #0f1117; --bg-surface: #161b27; --bg-elevated: #1e2333;
+        --accent: #3b82f6; --accent-glow: rgba(59, 130, 246, 0.45);
+        --text-primary: #e2e8f0; --text-muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.08);
       }
-      @keyframes fadeInScale {
-        from {
-          opacity: 0;
-          transform: scale(0.95);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: radial-gradient(800px 400px at 50% -10%, rgba(59, 130, 246, 0.14), transparent 70%), var(--bg-base);
+        color: var(--text-primary);
+        min-height: 100vh;
+        display: flex; flex-direction: column;
       }
-      .fade-in-up {
-        animation: fadeInUp 0.6s ease-out forwards;
+      main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
+      .card {
+        width: 100%; max-width: 460px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 32px 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+        animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      .fade-in-scale {
-        animation: fadeInScale 0.6s ease-out forwards;
+      @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+      .back {
+        display: inline-flex; align-items: center; gap: 8px;
+        color: var(--text-muted); text-decoration: none; font-size: 14px;
+        margin-bottom: 24px; transition: color 0.2s;
       }
-      .home-link {
-        position: absolute;
-        top: 20px;
-        right: 20px;
+      .back:hover { color: #fff; }
+      .icon {
+        width: 56px; height: 56px; border-radius: 16px;
+        background: rgba(59, 130, 246, 0.12); color: var(--accent);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 24px; margin-bottom: 18px;
       }
+      h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; color: #fff; }
+      .sub { color: var(--text-muted); font-size: 14px; margin-bottom: 22px; }
+      .file-chip {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--bg-elevated); border: 1px solid var(--border);
+        border-radius: 12px; padding: 12px 14px; margin-bottom: 22px;
+        font-size: 14px; min-width: 0;
+      }
+      .file-chip i { color: var(--accent); }
+      .file-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      label { display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+      input[type="email"] {
+        width: 100%;
+        background: var(--bg-base); color: var(--text-primary);
+        border: 1px solid var(--border); border-radius: 12px;
+        padding: 13px 14px; font: inherit; font-size: 15px;
+        outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        margin-bottom: 18px;
+      }
+      input[type="email"]:focus { border-color: rgba(59, 130, 246, 0.6); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12); }
+      button {
+        width: 100%;
+        background: var(--accent); color: #fff;
+        border: none; border-radius: 12px;
+        padding: 14px; font: inherit; font-weight: 600; font-size: 15px;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        cursor: pointer; transition: all 0.2s;
+        box-shadow: 0 10px 28px var(--accent-glow);
+      }
+      button:hover { background: #2563eb; transform: translateY(-2px); }
+      button:disabled { opacity: 0.7; cursor: wait; transform: none; }
+      footer { padding: 24px; text-align: center; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 13px; }
     </style>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-ZF9E6J4DB5"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-ZF9E6J4DB5");
-    </script>
   </head>
-  <body class="bg-gray-900 text-gray-200 font-sans min-h-screen flex flex-col">
-    <div
-      class="container mx-auto px-4 py-6 flex-grow flex items-center justify-center"
-    >
-      <div
-        class="loading-spinner hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-800 rounded-full w-12 h-12 border-4 border-t-blue-400 border-b-blue-400 animate-spin"
-        id="loadingSpinner"
-      ></div>
+  <body>
+    <%
+      let fileName = String(file).split('/').pop().split('?')[0];
+      try { fileName = decodeURIComponent(fileName); } catch (_) {}
+    %>
+    <main>
+      <div class="card">
+        <a href="javascript:history.back()" class="back"><i class="fas fa-arrow-left"></i> Back</a>
+        <div class="icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h1>Send file by email</h1>
+        <p class="sub">We'll email a download link. The link works for 24 hours.</p>
 
-      <!-- Form Container with Animation -->
-      <div
-        class="max-w-md mx-auto bg-gray-800 p-6 rounded-lg shadow-lg fade-in-up delay-100"
-      >
-        <legend
-          class="text-2xl font-bold text-blue-400 mb-4 fade-in-up delay-200"
-        >
-          Send File
-        </legend>
-        <a
-          href="/"
-          class="home-link text-blue-400 hover:text-blue-300 transition duration-300 flex items-center fade-in-up delay-300"
-        >
-          <i class="fas fa-home mr-2"></i>
-          <span class="text-lg">Home</span>
-        </a>
-        <h2 class="text-xl text-gray-300 mb-4 mt-6 fade-in-up delay-400">
-          Enter your email
-        </h2>
-        <form action="/file/send/<%= file %>" method="post" class="space-y-4">
-          <input
-            type="email"
-            name="email"
-            id="email"
-            placeholder="example@gmail.com"
-            required
-            class="w-full bg-gray-700 text-gray-200 p-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 transition duration-300"
-          />
-          <button
-            type="submit"
-            class="w-full bg-blue-600 text-white p-3 rounded-lg shadow-md hover:bg-blue-700 hover:scale-105 transition duration-300 ease-in-out fade-in-scale delay-500"
-          >
-            Send
-          </button>
+        <div class="file-chip" title="<%= fileName %>">
+          <i class="fas fa-file"></i>
+          <span><%= fileName %></span>
+        </div>
+
+        <form action="/file/send/<%= encodeURIComponent(file) %>" method="post" id="emailForm">
+          <label for="email">Recipient's email</label>
+          <input type="email" name="email" id="email" placeholder="friend@example.com" required autofocus />
+          <button type="submit" id="sendBtn"><i class="fas fa-paper-plane"></i> Send</button>
         </form>
       </div>
-    </div>
+    </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-gray-400 text-center py-6 mt-auto w-full">
-      <p>© 2025 SathiShare. All rights reserved.</p>
-    </footer>
+    <footer>© <%= new Date().getFullYear() %> SathiShare. All rights reserved.</footer>
 
-    <script src="/script/loader.js"></script>
     <%- include('component/messageBox') %>
     <script>
-      const msgBox = document.querySelector(".msg");
-      if (msgBox) {
-        setTimeout(() => {
-          msgBox.remove();
-        }, 3000);
-      }
-
-      document.querySelectorAll("a, button").forEach((element) => {
-        element.addEventListener("click", () => {
-          document.getElementById("loadingSpinner").classList.remove("hidden");
-        });
+      document.getElementById('emailForm').addEventListener('submit', () => {
+        const btn = document.getElementById('sendBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending…';
+      });
+      window.addEventListener('pageshow', () => {
+        const btn = document.getElementById('sendBtn');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
       });
     </script>
   </body>

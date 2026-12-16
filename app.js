@@ -101,11 +101,6 @@ app.use((err, req, res, next) => {
   res.status(500).render('500.ejs');
 });
 
-app.get('/css/style.css', (req, res) => {
-  console.log('CSS file requested');
-  res.sendFile(path.join(__dirname, 'public/css/style.css'));
-});
-
 //  app.use((err, req, res, next) => {
 //     console.error(err.stack);
 //     res.status(500).send('Something went wrong!');
@@ -130,20 +125,33 @@ io.on('connection', (socket) => {
   clientIp = normalizeIp(clientIp);
 
   socket.on('message', async (msg) => {
-    msg.ipAddress = clientIp;
-    msg.socketId = socket.id;
-    // Trim only leading/trailing whitespace; preserve internal newlines
-    if (msg.message) msg.message = msg.message.replace(/^\s+|\s+$/g, '');
+    try {
+      if (!msg || typeof msg.message !== 'string') return;
+      // Trim only leading/trailing whitespace; preserve internal newlines
+      const message = msg.message.replace(/^\s+|\s+$/g, '').slice(0, 5000);
+      if (!message) return;
+      const userName = (typeof msg.userName === 'string' && msg.userName.trim())
+        ? msg.userName.trim().slice(0, 40)
+        : 'Unknown';
 
-    console.log(msg); 
-    await Chat.create({
-      ipAddress: msg.ipAddress,
-      message: msg.message,
-      userName: msg.userName,
-      socketId: msg.socketId
-    });
+      const saved = await Chat.create({
+        ipAddress: clientIp,
+        message,
+        userName,
+        socketId: socket.id
+      });
 
-    io.emit('broadcast', msg);
+      io.emit('broadcast', {
+        message,
+        userName,
+        socketId: socket.id,
+        ipAddress: clientIp,
+        createdAt: saved.createdAt
+      });
+    } catch (err) {
+      console.error('Chat message error:', err);
+      socket.emit('chatError', 'Your message could not be sent. Please try again.');
+    }
   });
 
   socket.on('disconnect', () => {
@@ -162,7 +170,7 @@ cron.schedule('* * * * *', async () => {
     const result = await Chat.deleteMany({
       createdAt: { $lt: tenMinutesAgo }
     });
-    console.log(`${result.deletedCount} messages deleted successfully.`);
+    if (result.deletedCount) console.log(`${result.deletedCount} old chat messages deleted.`);
   } catch (error) {
     console.error('Error deleting old messages:', error);
   }
@@ -170,14 +178,19 @@ cron.schedule('* * * * *', async () => {
 
 
 // ----------------------
-// Delete files (after 24 hours)
+// Delete files (after 24 hours) - removes the stored bytes too
 // ----------------------
-cron.schedule("* * * * *", async () => {
+const { removeStoredFile } = require('./controller/fileController.js');
+cron.schedule("*/5 * * * *", async () => {
   const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
   try {
-    const result = await File.deleteMany({ createdAt: { $lt: cutoff } });
-    console.log(`Files: ${result.deletedCount} files deleted`);
+    const expired = await File.find({ timestamp: { $lt: cutoff } });
+    for (const file of expired) {
+      await removeStoredFile(file);
+      await File.deleteOne({ _id: file._id });
+    }
+    if (expired.length) console.log(`Files: ${expired.length} expired files deleted`);
   } catch (error) {
     console.error("File cleanup error:", error);
   }
@@ -187,12 +200,12 @@ cron.schedule("* * * * *", async () => {
 // ----------------------
 // Delete text (after 7 days)
 // ----------------------
-cron.schedule("* * * * *", async () => {
+cron.schedule("*/5 * * * *", async () => {
   const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
 
   try {
-    const result = await Text.deleteMany({ createdAt: { $lt: cutoff } });
-    console.log(`Texts: ${result.deletedCount} texts deleted`);
+    const result = await Text.deleteMany({ timestamp: { $lt: cutoff } });
+    if (result.deletedCount) console.log(`Texts: ${result.deletedCount} expired texts deleted`);
   } catch (error) {
     console.error("Text cleanup error:", error);
   }

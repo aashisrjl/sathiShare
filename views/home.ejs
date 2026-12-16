@@ -22,314 +22,481 @@
     />
     <meta property="og:url" content="https://sathishare.aashishrijal.com.np" />
     <meta property="og:type" content="website" />
-    <link href="/css/style.css" rel="stylesheet" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-    <style>
-      /* Custom animations using Tailwind and vanilla CSS */
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      @keyframes bounceIn {
-        0%,
-        20%,
-        50%,
-        80%,
-        100% {
-          transform: translateY(0);
-        }
-        40% {
-          transform: translateY(-10px);
-        }
-        60% {
-          transform: translateY(-5px);
-        }
-      }
-      .fade-in-up {
-        animation: fadeInUp 0.6s ease-out forwards;
-      }
-      .bounce-in {
-        animation: bounceIn 1.5s ease-in-out infinite;
-      }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
-      /* Premium Floating Menu Styles */
-      .floating-menu {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 1000;
-        font-family: 'Inter', sans-serif;
-      }
-      .menu-btn {
-        background: rgba(59, 130, 246, 0.2);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 10px 20px;
-        border-radius: 99px;
-        color: white;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-      }
-      .menu-btn:hover {
-        background: rgba(59, 130, 246, 0.4);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
-        border-color: rgba(255, 255, 255, 0.2);
-      }
-      .menu-dropdown {
-        position: absolute;
-        top: calc(100% + 12px);
-        right: 0;
-        width: 180px;
-        background: rgba(31, 41, 55, 0.8);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 16px;
-        padding: 8px;
-        display: none;
-        flex-direction: column;
-        gap: 4px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-        transform: translateY(10px);
-        opacity: 0;
-        transition: all 0.3s ease;
-      }
-      .menu-dropdown.show {
-        display: flex;
-        transform: translateY(0);
-        opacity: 1;
-      }
-      .menu-item {
-        padding: 12px 16px;
-        border-radius: 10px;
-        color: #d1d5db;
-        text-decoration: none;
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        transition: all 0.2s ease;
-      }
-      .menu-item:hover {
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-      }
-      .menu-item i {
-        width: 16px;
-        color: #60a5fa;
-      }
-
-    </style>
     <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-ZF9E6J4DB5"
-    ></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZF9E6J4DB5"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
+      function gtag() { dataLayer.push(arguments); }
       gtag("js", new Date());
-
       gtag("config", "G-ZF9E6J4DB5");
     </script>
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg-base:      #0f1117;
+        --bg-surface:   #161b27;
+        --bg-elevated:  #1e2333;
+        --accent:       #3b82f6;
+        --accent-glow:  rgba(59, 130, 246, 0.45);
+        --code:         #6366f1;
+        --files:        #10b981;
+        --chat:         #a855f7;
+        --text-primary: #e2e8f0;
+        --text-muted:   #94a3b8;
+        --border:       rgba(255, 255, 255, 0.08);
+        --radius-lg:    20px;
+        --radius-md:    12px;
+      }
+
+      html, body { min-height: 100%; }
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background:
+          radial-gradient(900px 500px at 50% -10%, rgba(59, 130, 246, 0.16), transparent 70%),
+          var(--bg-base);
+        color: var(--text-primary);
+        line-height: 1.5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      a { color: inherit; }
+
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .reveal { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+
+      /* ── Top bar ── */
+      .topbar {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        font-weight: 800; font-size: 20px; letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 36px; height: 36px; border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--code));
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 16px;
+        box-shadow: 0 6px 20px var(--accent-glow);
+      }
+      .brand span { color: var(--accent); }
+
+      .menu { position: relative; }
+      .menu-btn {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        padding: 10px 18px;
+        border-radius: 99px;
+        font: inherit; font-weight: 600; font-size: 14px;
+        display: flex; align-items: center; gap: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .menu-btn:hover { border-color: rgba(59, 130, 246, 0.5); background: var(--bg-elevated); }
+      .menu-btn i:first-child { color: var(--accent); }
+      .menu-btn .chev { font-size: 11px; transition: transform 0.25s; }
+      .menu.open .chev { transform: rotate(180deg); }
+      .menu-dropdown {
+        position: absolute; right: 0; top: calc(100% + 10px);
+        width: 200px;
+        background: rgba(22, 27, 39, 0.98);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 6px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+        opacity: 0; visibility: hidden; transform: translateY(-6px);
+        transition: all 0.2s ease;
+        z-index: 100;
+      }
+      .menu.open .menu-dropdown { opacity: 1; visibility: visible; transform: none; }
+      .menu-item {
+        display: flex; align-items: center; gap: 12px;
+        padding: 11px 14px; border-radius: 10px;
+        text-decoration: none; font-size: 14px; color: var(--text-muted);
+        transition: all 0.15s;
+      }
+      .menu-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+      .menu-item i { width: 16px; text-align: center; }
+
+      /* ── Hero ── */
+      main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 40px 24px 64px; }
+      .hero { text-align: center; margin-bottom: 40px; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 6px 14px; border-radius: 99px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.25);
+        color: #93c5fd; font-size: 13px; font-weight: 500;
+        margin-bottom: 22px;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 6vw, 56px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        margin-bottom: 16px;
+        background: linear-gradient(to bottom right, #fff 30%, #94a3b8);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero p { color: var(--text-muted); font-size: 18px; max-width: 580px; margin: 0 auto; }
+
+      /* ── Code search ── */
+      .search {
+        max-width: 520px; margin: 0 auto 48px;
+        display: flex; gap: 8px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 6px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .search:focus-within { border-color: rgba(59, 130, 246, 0.6); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12); }
+      .search i.lead { color: var(--text-muted); align-self: center; padding-left: 12px; }
+      .search input {
+        flex: 1; min-width: 0;
+        background: transparent; border: none; outline: none;
+        color: var(--text-primary); font: inherit; font-size: 15px;
+        padding: 10px 6px;
+      }
+      .search input::placeholder { color: #64748b; }
+      .search button {
+        background: var(--accent); color: #fff; border: none;
+        border-radius: 11px; padding: 0 20px;
+        font: inherit; font-weight: 600; font-size: 14px;
+        cursor: pointer; transition: background 0.2s;
+      }
+      .search button:hover { background: #2563eb; }
+
+      /* ── Action cards ── */
+      .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+      .card {
+        --c: var(--accent);
+        position: relative;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 28px 24px;
+        text-align: left;
+        color: inherit; font: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        display: flex; flex-direction: column; gap: 14px;
+        overflow: hidden;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+      }
+      .card::after {
+        content: ''; position: absolute; inset: 0;
+        background: radial-gradient(400px 160px at 0% 0%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
+        opacity: 0; transition: opacity 0.3s; pointer-events: none;
+      }
+      .card:hover, .card:focus-visible {
+        transform: translateY(-6px);
+        border-color: color-mix(in srgb, var(--c) 50%, transparent);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        outline: none;
+      }
+      .card:hover::after, .card:focus-visible::after { opacity: 1; }
+      .card-icon {
+        width: 52px; height: 52px; border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 22px;
+        color: var(--c);
+        background: color-mix(in srgb, var(--c) 14%, transparent);
+      }
+      .card h2 { font-size: 19px; font-weight: 700; color: #fff; }
+      .card p { color: var(--text-muted); font-size: 14px; flex: 1; }
+      .card .go { font-size: 14px; font-weight: 600; color: var(--c); display: flex; align-items: center; gap: 6px; }
+      .card .go i { transition: transform 0.2s; }
+      .card:hover .go i { transform: translateX(4px); }
+      .card.code  { --c: var(--code); }
+      .card.files { --c: var(--files); }
+      .card.chat  { --c: var(--chat); }
+
+      /* ── Info strip ── */
+      .info {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px;
+        color: var(--text-muted); font-size: 13px;
+        margin-bottom: 40px;
+      }
+      .info span { display: inline-flex; align-items: center; gap: 8px; }
+      .info i { color: var(--accent); }
+
+      .social { display: flex; justify-content: center; gap: 12px; }
+      .social a {
+        width: 42px; height: 42px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--bg-surface); border: 1px solid var(--border);
+        color: var(--text-muted); text-decoration: none;
+        transition: all 0.2s;
+      }
+      .social a:hover { color: #fff; border-color: rgba(59, 130, 246, 0.5); transform: translateY(-3px); }
+
+      footer {
+        padding: 28px 24px; text-align: center;
+        border-top: 1px solid var(--border);
+        color: var(--text-muted); font-size: 13px;
+      }
+
+      /* ── Drop overlay + spinner ── */
+      #dropOverlay {
+        position: fixed; inset: 0; z-index: 4000;
+        background: rgba(15, 17, 23, 0.88);
+        backdrop-filter: blur(6px);
+        display: none; align-items: center; justify-content: center;
+        padding: 24px;
+      }
+      #dropOverlay.show { display: flex; }
+      .drop-box {
+        width: min(560px, 100%);
+        border: 2px dashed var(--files);
+        border-radius: 24px;
+        padding: 60px 24px;
+        text-align: center;
+        color: #fff;
+      }
+      .drop-box i { font-size: 44px; color: var(--files); margin-bottom: 16px; }
+      .drop-box h3 { font-size: 22px; margin-bottom: 6px; }
+      .drop-box p { color: var(--text-muted); }
+
+      #loadingSpinner {
+        display: none; position: fixed; inset: 0; z-index: 4500;
+        background: rgba(0, 0, 0, 0.7);
+        flex-direction: column; gap: 16px;
+        justify-content: center; align-items: center;
+        color: var(--text-muted); font-size: 14px;
+      }
+      .spinner {
+        width: 48px; height: 48px;
+        border: 4px solid rgba(255, 255, 255, 0.1);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .hidden { display: none !important; }
+
+      @media (max-width: 820px) {
+        .actions { grid-template-columns: 1fr; gap: 14px; }
+        .card { padding: 20px; flex-direction: row; align-items: center; gap: 16px; }
+        .card p, .card .go { display: none; }
+        .card-body { flex: 1; }
+        .card::before { content: '\f054'; font-family: 'Font Awesome 6 Free'; font-weight: 900; order: 3; color: var(--text-muted); font-size: 13px; }
+        main { padding-top: 20px; }
+        .hero p { font-size: 16px; }
+        .menu-btn span { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+    </style>
   </head>
-  <body class="bg-gray-900 font-sans min-h-screen flex flex-col">
-    <div class="container mx-auto px-4 py-6 flex-1">
-      <div
-        class="loading-spinner hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-800 rounded-full w-12 h-12 border-4 border-t-blue-400 border-b-blue-400 animate-spin"
-        id="loadingSpinner"
-      ></div>
-      <!-- Premium Floating Menu -->
-      <div class="floating-menu fade-in-up">
-        <button class="menu-btn" id="menuBtn">
-          <i class="fas fa-folder-open"></i>
-          <span>My Shares</span>
-          <i class="fas fa-chevron-down text-xs transition-transform duration-300" id="menuChevron"></i>
-        </button>
-        <div class="menu-dropdown" id="menuDropdown">
-          <a href="/mytexts" class="menu-item">
-            <i class="fas fa-code"></i>
-            <span>My Texts</span>
-          </a>
-          <a href="/myfiles" class="menu-item">
-            <i class="fas fa-file-alt"></i>
-            <span>My Files</span>
-          </a>
-        </div>
-      </div>
 
-      <!-- Centered Logo with Animation -->
-      <div class="text-center mb-10 mt-12">
-        <div class="logo inline-block fade-in-up delay-100">
-          <span class="text-blue-600 text-4xl font-extrabold">
-            ---|| Sathi <span class="text-white"> Share ||---</span></span
-          >
-        </div>
-      </div>
-      <!-- button to get all my share files or texts -->
+  <body>
+    <div id="loadingSpinner">
+      <div class="spinner"></div>
+      <span id="spinnerText">Loading…</span>
+    </div>
 
-
-      
-
-      <!-- Search Bar with Animation -->
-      <div class="search-container w-full max-w-xl mx-auto mb-8">
-        <div
-          class="search-box flex items-center bg-gray-800 rounded-lg shadow-md p-2 fade-in-up delay-200"
-        >
-          <input
-            id="search"
-            type="text"
-            placeholder="Search..."
-            class="w-full outline-none text-sm bg-transparent text-gray-200"
-            onkeypress="if(event.key === 'Enter') window.location.href=`/search/${this.value}`"
-          />
-          <i
-            class="fas fa-search text-gray-400 cursor-pointer ml-2"
-            onclick="window.location.href=`/search/${document.getElementById('search').value}`"
-          ></i>
-        </div>
-      </div>
-
-      <!-- Main Content -->
-      <header class="text-center mb-12">
-        <h1 class="text-4xl font-bold text-blue-400 mb-4 fade-in-up delay-300">
-          Welcome to SathiShare
-        </h1>
-        <p class="text-lg text-gray-400 max-w-2xl mx-auto fade-in-up delay-400">
-          Share photos, videos, and files, or start chatting with friends. No
-          login required; just enter your name and start connecting!
-        </p>
-      </header>
-
-      <div class="logo-container mb-12">
-        <div
-          class="buttons-wrapper grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto"
-        >
-          <div
-            class="button bg-blue-600 text-white p-4 rounded-lg shadow-md hover:bg-blue-700 hover:scale-105 transition duration-300 ease-in-out text-center cursor-pointer fade-in-up delay-500"
-            onclick="window.location.href='/text/post/'"
-          >
-            Share Code
-          </div>
-          <div
-            class="button bg-green-600 text-white p-4 rounded-lg shadow-md hover:bg-green-700 hover:scale-105 transition duration-300 ease-in-out text-center cursor-pointer fade-in-up delay-600"
-            onclick="document.getElementById('fileInput').click()"
-          >
-            Share Files
-          </div>
-          <div
-            class="button bg-purple-600 text-white p-4 rounded-lg shadow-md hover:bg-purple-700 hover:scale-105 transition duration-300 ease-in-out text-center cursor-pointer fade-in-up delay-700"
-            onclick="window.location.href='/chat'"
-          >
-            Start Chat
-          </div>
-        </div>
-      </div>
-
-      <!-- Hidden form for file upload -->
-      <form
-        id="fileForm"
-        action="/file"
-        method="post"
-        enctype="multipart/form-data"
-        class="hidden"
-      >
-        <input
-          type="file"
-          id="fileInput"
-          name="file"
-          class="hidden-input"
-          onchange="submitForm()"
-          multiple
-        />
-      </form>
-
-      <!-- Social Links with Animation -->
-      <div class="social-links text-center mb-12">
-        <div class="social-links-container inline-flex space-x-6">
-          <a
-            href="https://www.linkedin.com/in/aashis-rijal-190402276"
-            target="_blank"
-            class="social-link text-blue-400 hover:text-blue-300 transition duration-300 bounce-in"
-            style="animation-delay: 0.1s"
-            ><i class="fab fa-linkedin"></i
-          ></a>
-          <a
-            href="https://www.facebook.com/aashis.rijal.92"
-            target="_blank"
-            class="social-link text-blue-400 hover:text-blue-300 transition duration-300 bounce-in"
-            style="animation-delay: 0.2s"
-            ><i class="fab fa-facebook-f"></i
-          ></a>
-          <a
-            href="https://github.com/aashisrjl"
-            target="_blank"
-            class="social-link text-gray-300 hover:text-gray-400 transition duration-300 bounce-in"
-            style="animation-delay: 0.3s"
-            ><i class="fab fa-github"></i
-          ></a>
-        </div>
+    <div id="dropOverlay">
+      <div class="drop-box">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <h3>Drop files to share</h3>
+        <p>Release to upload. Up to 20 files, 50 MB each.</p>
       </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-gray-400 text-center py-6 mt-auto">
-      <p>© 2025 SathiShare. All rights reserved.</p>
-    </footer>
-    <script>
-      const menuBtn = document.getElementById('menuBtn');
-      const menuDropdown = document.getElementById('menuDropdown');
-      const menuChevron = document.getElementById('menuChevron');
+    <header class="topbar reveal">
+      <a href="/" class="brand" aria-label="SathiShare home">
+        <span class="brand-mark"><i class="fas fa-paper-plane"></i></span>
+        <span style="color:#fff">Sathi<span>Share</span></span>
+      </a>
 
+      <div class="menu" id="menu">
+        <button class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false">
+          <i class="fas fa-folder-open"></i>
+          <span>My Shares</span>
+          <i class="fas fa-chevron-down chev"></i>
+        </button>
+        <div class="menu-dropdown" role="menu">
+          <a href="/mytexts" class="menu-item" role="menuitem">
+            <i class="fas fa-code" style="color: var(--code)"></i> My Texts
+          </a>
+          <a href="/myfiles" class="menu-item" role="menuitem">
+            <i class="fas fa-file-alt" style="color: var(--files)"></i> My Files
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pill reveal" style="animation-delay: 0.05s">
+          <i class="fas fa-bolt"></i> No login. No sign-up. Just share.
+        </div>
+        <h1 class="reveal" style="animation-delay: 0.1s">Share anything with<br />your friends, instantly.</h1>
+        <p class="reveal" style="animation-delay: 0.15s">
+          Send code, files, photos and videos, or jump into a live chat.
+          You get a short code; your friend enters it here to open what you shared.
+        </p>
+      </section>
+
+      <form class="search reveal" style="animation-delay: 0.2s" action="/search" method="get" id="searchForm">
+        <i class="fas fa-key lead"></i>
+        <input
+          id="search"
+          name="q"
+          type="text"
+          placeholder="Got a code? Enter it here (e.g. 4821 or f4821)"
+          autocomplete="off"
+          aria-label="Share code"
+        />
+        <button type="submit">Open</button>
+      </form>
+
+      <section class="actions">
+        <a class="card code reveal" style="animation-delay: 0.25s" href="/text/post/">
+          <div class="card-icon"><i class="fas fa-code"></i></div>
+          <div class="card-body"><h2>Share Code</h2></div>
+          <p>Paste a snippet or any text and get a short code to send to a friend.</p>
+          <span class="go">Start writing <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <button type="button" class="card files reveal" style="animation-delay: 0.3s" id="shareFilesBtn">
+          <div class="card-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+          <div class="card-body"><h2>Share Files</h2></div>
+          <p>Photos, videos, PDFs and documents. Click to choose, or drop files anywhere on this page.</p>
+          <span class="go">Choose files <i class="fas fa-arrow-right"></i></span>
+        </button>
+        <a class="card chat reveal" style="animation-delay: 0.35s" href="/chat">
+          <div class="card-icon"><i class="fas fa-comments"></i></div>
+          <div class="card-body"><h2>Start Chat</h2></div>
+          <p>A live chat room for everyone online. Messages disappear after 10 minutes.</p>
+          <span class="go">Join the chat <i class="fas fa-arrow-right"></i></span>
+        </a>
+      </section>
+
+      <div class="info reveal" style="animation-delay: 0.4s">
+        <span><i class="fas fa-clock"></i> Files expire in 24 hours</span>
+        <span><i class="fas fa-code"></i> Snippets expire in 7 days</span>
+        <span><i class="fas fa-shield-alt"></i> Only your device can delete your shares</span>
+      </div>
+
+      <div class="social reveal" style="animation-delay: 0.45s">
+        <a href="https://www.linkedin.com/in/aashis-rijal-190402276" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.facebook.com/aashis.rijal.92" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://github.com/aashisrjl" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+    </main>
+
+    <footer>© <%= new Date().getFullYear() %> SathiShare. All rights reserved.</footer>
+
+    <!-- Hidden form for file upload -->
+    <form id="fileForm" action="/file" method="post" enctype="multipart/form-data" class="hidden">
+      <input type="file" id="fileInput" name="file" multiple />
+    </form>
+
+    <%- include('component/messageBox') %>
+
+    <script>
+      // ── My Shares menu ──
+      const menu = document.getElementById('menu');
+      const menuBtn = document.getElementById('menuBtn');
       menuBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isShowing = menuDropdown.classList.toggle('show');
-        menuChevron.style.transform = isShowing ? 'rotate(180deg)' : 'rotate(0deg)';
+        const open = menu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open);
       });
-
-      // Close dropdown when clicking outside
       document.addEventListener('click', (e) => {
-        if (!menuBtn.contains(e.target) && !menuDropdown.contains(e.target)) {
-          menuDropdown.classList.remove('show');
-          menuChevron.style.transform = 'rotate(0deg)';
+        if (!menu.contains(e.target)) { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.classList.remove('open'); });
+
+      // ── Spinner helper ──
+      const spinner = document.getElementById('loadingSpinner');
+      function showSpinner(text) {
+        document.getElementById('spinnerText').textContent = text || 'Loading…';
+        spinner.style.display = 'flex';
+      }
+
+      // ── Code search ──
+      document.getElementById('searchForm').addEventListener('submit', (e) => {
+        const q = document.getElementById('search').value.trim();
+        e.preventDefault();
+        if (!q) {
+          window.notify('Please enter a code to search.', 'error');
+          document.getElementById('search').focus();
+          return;
         }
+        showSpinner('Looking up your code…');
+        window.location.href = '/search/' + encodeURIComponent(q);
+      });
+
+      // ── File upload (click + drag & drop) ──
+      const MAX_MB = 50, MAX_FILES = 20;
+      const fileInput = document.getElementById('fileInput');
+      const fileForm = document.getElementById('fileForm');
+      document.getElementById('shareFilesBtn').addEventListener('click', () => fileInput.click());
+
+      function uploadFiles(files) {
+        if (!files || !files.length) return;
+        if (files.length > MAX_FILES) {
+          window.notify(`You can upload up to ${MAX_FILES} files at once.`, 'error');
+          return;
+        }
+        const tooBig = Array.from(files).find(f => f.size > MAX_MB * 1024 * 1024);
+        if (tooBig) {
+          window.notify(`"${tooBig.name}" is larger than ${MAX_MB} MB.`, 'error');
+          return;
+        }
+        if (fileInput.files !== files) {
+          const dt = new DataTransfer();
+          Array.from(files).forEach(f => dt.items.add(f));
+          fileInput.files = dt.files;
+        }
+        showSpinner(`Uploading ${files.length} file${files.length > 1 ? 's' : ''}…`);
+        fileForm.submit();
+      }
+      fileInput.addEventListener('change', () => uploadFiles(fileInput.files));
+
+      const overlay = document.getElementById('dropOverlay');
+      let dragDepth = 0;
+      const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+      window.addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; overlay.classList.add('show'); });
+      window.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+      window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) overlay.classList.remove('show'); });
+      window.addEventListener('drop', (e) => {
+        if (!hasFiles(e)) return;
+        e.preventDefault();
+        dragDepth = 0;
+        overlay.classList.remove('show');
+        uploadFiles(e.dataTransfer.files);
+      });
+
+      // ── Spinner on internal navigation ──
+      document.querySelectorAll('a[href^="/"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+          showSpinner();
+        });
       });
     </script>
-
-    <script>
-      function submitForm() {
-        document.getElementById("loadingSpinner").classList.remove("hidden");
-        document.getElementById("fileForm").submit();
-      }
-    </script>
-    <script src="/script/loader.js"></script>
-    <%- include('component/messageBox') %>
-    <script>
-      const msgBox = document.querySelector(".msg");
-      if (msgBox) {
-        setTimeout(() => {
-          msgBox.remove();
-        }, 3000);
-      }
-    </script>
-
   </body>
 </html>
